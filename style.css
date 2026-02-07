@@ -1,0 +1,102 @@
+/* Общие настройки для всей панели */
+#waybar {
+  background-color: rgba(30, 30, 46, 0.85);
+  color: #cdd6f4;
+  border-radius: 10px;
+  padding: 4px 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+  font-family: "JetBrainsMono Nerd Font", sans-serif;
+  font-size: 16px;
+}
+
+/* Контейнер для модулей */
+#modules-container {
+  border: 2px solid rgba(255, 255, 255, 0.2); /* Обводка для всего контейнера */
+  border-radius: 10px; /* Сглаживание углов */
+  padding: 4px; /* Отступы внутри контейнера */
+  margin: 0 6px; /* Внешние отступы */
+}
+
+/* Одиночные блоки без обводки */
+#cpu, #memory, #disk, #network, #pulseaudio, #battery {
+  margin: 0 6px;
+  padding: 0 4px;
+  background-color: rgba(30, 30, 46, 0.9); /* Немного затемненный фон */
+  border-radius: 6px; /* Для кругловатых углов модулей */
+}
+
+/* Название активного окна */
+#window {
+  margin: 0 10px;
+  font-weight: 600;
+  color: #cdd6f4;
+}
+
+/* Остальные стили остаются без изменений */
+#workspaces {
+  padding: 0 4px;
+  margin-left: 8px;
+}
+#workspaces button {
+  padding: 0 8px;
+  margin: 0 4px;
+  color: #bac2de;
+  background-color: transparent;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+}
+#workspaces button:hover {
+  background-color: rgba(137, 180, 250, 0.15);
+  color: #89b4fa;
+}
+#workspaces button.active {
+  color: #1e1e2e;
+  background-color: #89b4fa;
+}
+#workspaces button.occupied {
+  color: #cdd6f4;
+  background-color: rgba(137, 180, 250, 0.08);
+}
+#clock {
+  color: #bac2de;
+  font-size: 16px;
+  padding: 4px 10px;
+  font-weight: 500;
+}
+#network {
+  color: #a6e3a1;
+}
+#network.disconnected {
+  color: #f38ba8;
+}
+#pulseaudio {
+  color: #89b4fa;
+}
+#pulseaudio.muted {
+  color: #bac2de;
+}
+#battery {
+  color: #f9e2af;
+}
+#battery.charging {
+  color: #a6e3a1;
+}
+#battery.warning {
+  color: #f9e2af;
+}
+#battery.critical {
+  color: #f38ba8;
+}
+#tray {
+  margin-right: 8px;
+}
+.waybar-tooltip {
+  background-color: rgba(30, 30, 46, 0.95);
+  color: #cdd6f4;
+  border-radius: 6px;
+  padding: 6px 8px;
+  font-size: 16px;
+}
+

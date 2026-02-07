@@ -1,0 +1,133 @@
+{
+  "layer": "top",
+  "position": "top",
+  "height": 32,
+  "margin": 8,
+  "padding": 4,
+  "font": "JetBrainsMono Nerd Font 16",
+
+  "modules-left": [
+    
+    "cpu",
+    "memory",
+    "disk",
+		"battery",
+		"pulseaudio",
+		"custom/modules"
+  ],
+  "modules-center": [
+    "hyprland/workspaces"
+  ],
+  "modules-right": [
+    "network",
+		"clock",
+    "tray",
+    "custom/notification"
+  ],
+
+
+  "cpu": {
+    "format": "  {usage}%",
+    "format-alt": "  {avg_frequency} GHz",
+    "interval": 2,
+    "on-click-right": "hyprctl dispatch exec '[float; center; size 950 650] kitty btop'"
+  },
+  "memory": {
+    "format": "󰟜 {used} GiB",
+    "interval": 2,
+    "on-click-right": "hyprctl dispatch exec '[float; center; size 950 650] kitty btop'"
+  },
+  "disk": {
+    "format": " {percentage_used}%",
+    "interval": 60,
+    "on-click-right": "hyprctl dispatch exec '[float; center; size 950 650] kitty btop'"
+  },
+  "hyprland/workspaces": {
+    "format": "{name}",
+    "swap-icon-label": false,
+    "persistent_workspaces": {
+      "1": [],
+      "2": [],
+      "3": [],
+      "4": [],
+      "5": [],
+			"6": [],
+			"7": [],
+			"8": [],
+			"9": []
+    },
+    "on-click": "activate"
+  },
+  "hyprland/window": {
+    "format": "{}",
+    "max-length": 60
+  },
+  "clock": {
+    "calendar": {
+      "format": {
+        "today": "<span color='#98971A'><b>{}</b></span>"
+      }
+    },
+    "format": "  {:%H:%M}",
+    "tooltip-format": "<tt><big>{calendar}</big></tt>",
+    "format-alt": " {:%d/%m}"
+  },
+  "network": {
+    //"format-wifi": "{essid} ({signalStrength}%) ",
+		"format-wifi" : " " ,
+    //"format-ethernet": "{ipaddr}/{cidr} ",
+		"format-ethernet" : " ", 
+    "tooltip-format": "{ifname} via {gwaddr} \n{essid} ({signalStrength}%)",
+    //"format-linked": "{ifname} (No IP) ",
+    "format-disconnected": "⚠",
+    //"format-alt": "{ifname}: {ipaddr}/{cidr}",
+    "on-click-right": "hyprctl dispatch exec '[float; center; size 560 330] kitty nmtui'"
+  },
+  "pulseaudio": {
+    "format": "{icon} {volume}%",
+    "format-muted": "  Muted",
+    "format-icons": {
+      "default": " ",
+      "headphone": " ",
+      "bluetooth": " "
+    },
+    "on-click": "pavucontrol"
+  },
+  "battery": {
+    "states": {
+      "warning": 30,
+      "critical": 15
+    },
+    "format": "{capacity}% {icon}",
+    "format-full": "{capacity}% {icon}",
+    "format-charging": "{capacity}% ",
+    "format-plugged": "{capacity}% ",
+    "format-alt": "{time} {icon}",
+    "format-icons": ["", "", "", "", ""]
+  },
+  "custom/notification": {
+    "tooltip": false,
+    "format": "{icon} ",
+    "format-icons": {
+      "notification": " ",/**/ 
+      "none": " ",
+      "dnd-notification": " < ",
+      "dnd-none": "  ",
+      "inhibited-notification": " ",
+      "inhibited-none": " ",
+      "dnd-inhibited-notification": " < ",
+      "dnd-inhibited-none": "   "
+    },
+    "return-type": "json",
+    "exec-if": "which swaync-client",
+    "exec": "swaync-client -swb",
+    "on-click": "swaync-client -t -sw",
+    "on-click-right": "swaync-client -d -sw",
+    "escape": true
+  },
+  "tray": {
+    "icon-size": 18,
+    "spacing": 8
+  }
+}
+
